@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inline Insight Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Inline Insight</p>
+        <h1>划词后，让模型根据上下文猜测并回答。</h1>
+        <p class="lede">
+          第一版专注普通网页阅读：选中文字、提取局部上下文、调用 OpenAI-compatible 接口、展示短答案和可展开细节。
+        </p>
+      </section>
+
+      <form id="settings-form" class="panel">
+        <label class="check-row">
+          <input id="enabled" type="checkbox" />
+          <span>启用 Inline Insight</span>
+        </label>
+
+        <div class="grid">
+          <label>
+            <span>Provider</span>
+            <select id="provider"></select>
+          </label>
+
+          <label>
+            <span>Chat URL</span>
+            <input id="chatUrl" type="url" placeholder="https://api.openai.com/v1/chat/completions" />
+          </label>
+
+          <label>
+            <span>Model</span>
+            <input id="model" type="text" list="modelList" placeholder="gpt-4.1-mini" />
+            <datalist id="modelList"></datalist>
+          </label>
+
+          <label class="model-url-field">
+            <span>Model URL</span>
+            <input id="modelUrl" type="url" placeholder="https://api.openai.com/v1/models" />
+          </label>
+
+          <label>
+            <span>API Key</span>
+            <input id="apiKey" type="password" autocomplete="off" placeholder="sk-..." />
+          </label>
+
+          <label>
+            <span>目标语言</span>
+            <input id="targetLanguage" type="text" placeholder="简体中文" />
+          </label>
+
+          <label>
+            <span>上下文字数上限</span>
+            <input id="maxContextChars" type="number" min="300" max="12000" step="100" />
+          </label>
+
+          <label>
+            <span>Temperature</span>
+            <input id="temperature" type="number" min="0" max="2" step="0.1" />
+          </label>
+        </div>
+
+        <label class="full">
+          <span>问题方向，每行一个</span>
+          <textarea id="questionDirections" rows="5"></textarea>
+        </label>
+
+        <label class="full">
+          <span>初始 System Prompt</span>
+          <textarea id="systemPrompt" rows="14"></textarea>
+        </label>
+
+        <label class="check-row">
+          <input id="cacheEnabled" type="checkbox" />
+          <span>启用本地响应缓存</span>
+        </label>
+
+        <label class="check-row">
+          <input id="closeOnOutsideClick" type="checkbox" />
+          <span>点击 Popup 外部时关闭</span>
+        </label>
+
+        <label class="check-row">
+          <input id="debugContextPreview" type="checkbox" />
+          <span>显示上下文预览调试</span>
+        </label>
+
+        <div class="actions">
+          <button class="primary" type="submit">保存设置</button>
+          <button id="fetchModels" type="button">获取模型列表</button>
+          <button id="test" type="button">测试连接</button>
+          <button id="resetPrompt" type="button">恢复默认 Prompt</button>
+          <button id="clearCache" type="button">清空缓存</button>
+        </div>
+
+        <p id="status" class="status" role="status"></p>
+      </form>
+
+      <section class="notes">
+        <h2>隐私边界</h2>
+        <p>插件只在你点击 Ask AI 后发送选中文本和局部上下文。API key 保存在 Chrome 本地存储中，由 background service worker 使用，不注入网页。</p>
+      </section>
+    </main>
+
+    <script src="../shared/defaults.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

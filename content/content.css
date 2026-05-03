@@ -1,0 +1,252 @@
+.ii-button,
+.ii-popup {
+  color-scheme: light;
+  box-sizing: border-box;
+  font-family:
+    ui-serif, Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+}
+
+.ii-button {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: #101010;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  user-select: none;
+}
+
+.ii-popup {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  width: min(390px, calc(100vw - 24px));
+  max-height: min(560px, calc(100vh - 24px));
+  overflow: hidden;
+  border: 1px solid rgba(31, 31, 31, 0.14);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top left, rgba(236, 214, 170, 0.35), transparent 34%),
+    linear-gradient(145deg, #fffaf1, #f5efe3 58%, #efe6d8);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+}
+
+.ii-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 26px;
+  padding: 4px 6px 0;
+}
+
+.ii-close,
+.ii-more,
+.ii-submit {
+  border: 0;
+  background: transparent;
+  color: #3f372d;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ii-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.ii-close:hover,
+.ii-more:hover {
+  background: rgba(31, 31, 31, 0.08);
+}
+
+.ii-body {
+  max-height: 472px;
+  overflow: auto;
+  padding: 0 16px 8px;
+}
+
+.ii-status {
+  color: #6a5d4e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ii-card {
+  margin: 0 0 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ii-label {
+  color: #7a4d17;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ii-label-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.ii-content,
+.ii-raw,
+.ii-follow-answer,
+.ii-detail {
+  color: #211d18;
+  font-size: 14px;
+  line-height: 1.62;
+  white-space: pre-wrap;
+}
+
+.ii-detail {
+  margin-top: 8px;
+  color: #3c342a;
+  font-size: 13px;
+}
+
+.ii-more {
+  margin: 0;
+  border-radius: 999px;
+  padding: 0;
+  color: #6b4313;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.ii-follow {
+  padding: 0;
+  background: transparent;
+}
+
+.ii-follow-toggle {
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background: transparent;
+  color: #7a4d17;
+  cursor: pointer;
+  font: 12px/1 ui-sans-serif, system-ui, sans-serif;
+}
+
+.ii-follow-row {
+  display: none;
+  gap: 8px;
+  padding: 0 14px 12px;
+}
+
+.ii-follow-open .ii-follow-row {
+  display: flex;
+}
+
+.ii-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(31, 31, 31, 0.14);
+  border-radius: 999px;
+  padding: 8px 11px;
+  background: rgba(255, 255, 255, 0.84);
+  color: #171717;
+  font: 13px/1.4 ui-sans-serif, system-ui, sans-serif;
+  outline: none;
+}
+
+.ii-input:focus {
+  border-color: rgba(122, 77, 23, 0.55);
+}
+
+.ii-submit {
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #7a4d17;
+  color: #fff;
+  font: 13px/1 ui-sans-serif, system-ui, sans-serif;
+}
+
+.ii-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ii-error {
+  color: #a32727;
+}
+
+.ii-skeleton-wrap {
+  padding-bottom: 4px;
+}
+
+.ii-skeleton {
+  height: 13px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(122, 77, 23, 0.08), rgba(255, 255, 255, 0.72), rgba(122, 77, 23, 0.08));
+  background-size: 220% 100%;
+  animation: ii-shimmer 1.2s ease-in-out infinite;
+}
+
+.ii-skeleton-wide {
+  width: 92%;
+}
+
+.ii-skeleton-short {
+  width: 54%;
+}
+
+.ii-context {
+  margin-top: 10px;
+  color: #6a5d4e;
+  font: 12px/1.45 ui-sans-serif, system-ui, sans-serif;
+}
+
+.ii-context summary {
+  cursor: pointer;
+  color: #7a4d17;
+}
+
+.ii-context pre {
+  max-height: 170px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.58);
+  white-space: pre-wrap;
+}
+
+.ii-mark {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: rgba(130, 130, 130, 0.88);
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ii-mark:hover {
+  background: rgba(120, 120, 120, 0.12);
+}
+
+@keyframes ii-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Inline Insight",
+  "version": "0.1.0",
+  "description": "Context-aware LLM lookup for selected text on web pages.",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "shared/parser.js",
+        "content/content_script.js"
+      ],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options/options.html",
+  "action": {
+    "default_title": "Inline Insight"
+  }
+}
