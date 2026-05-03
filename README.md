@@ -1,4 +1,4 @@
-# Inline Insight Chrome
+# Inline Insight Chrome (WIP)
 
 Chrome MV3 extension prototype for context-aware, zero-input LLM lookup.
 
